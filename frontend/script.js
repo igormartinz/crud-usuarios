@@ -42,16 +42,11 @@ async function criaUsuario(event) {
 
     const form = document.getElementById('form-criar-usuario');
 
-console.log('cheguei');
-
     const usuario = {
         nome: form.nome.value,
         email: form.email.value,
         senha: form.senha.value
     };
-
-    console.log(form)
-    console.log(usuario)
 
     try {
         const resposta = await fetch('http://localhost:3000/usuarios', {
@@ -62,15 +57,11 @@ console.log('cheguei');
             body: JSON.stringify(usuario)
         });
 
-        console.log(resposta.status);
-        
-        const resultado = await resposta.json();
+        form.reset()
 
-        if(!resposta.ok){
-            throw new Error(resultado.mensagem)
-        }
+        document.querySelector('[data-bs-dismiss="dialog"]').click()
 
-        console.log(resultado)
+        buscaUsuarios();
 
     } catch (erro) {
         console.error(erro);

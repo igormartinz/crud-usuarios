@@ -3,15 +3,25 @@ const pool = require('./db.js');
 
 const server = http.createServer(async (req, res) => {
 
+    console.log('Método:', req.method);
+    console.log('URL:', req.url);
+
     // Configuração CORS
     // Qual origem tem permissão para acessar o servidor
     res.setHeader('Access-Control-Allow-Origin', 'http://127.0.0.1:5500');
 
     // Quais métodos são permitidos da origem
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
 
     // Quais cabeçalhos HTTP o navegador permite que o frontend envie
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+    // Tratamento do OPTIONS
+    if (req.method === 'OPTIONS') {
+        res.writeHead(204);
+        res.end();
+        return;
+    }
 
     // BUSCA USUÁRIOS
     if (req.url === '/usuarios' && req.method === 'GET') {
@@ -91,11 +101,11 @@ const server = http.createServer(async (req, res) => {
         })
     }
 
-    if(req.url === '/usuarios' && req.method === 'DELETE'){
-        
+    if (req.url === '/usuarios' && req.method === 'DELETE') {
+
         let corpo = '';
 
-        req.on('data', (parte) =>{
+        req.on('data', (parte) => {
             corpo += parte;
         });
 
@@ -112,7 +122,7 @@ const server = http.createServer(async (req, res) => {
                     mensagem: "Excluido com sucesso."
                 }));
 
-            }catch(erro){
+            } catch (erro) {
                 console.error(erro);
                 res.writeHead(400);
             }
