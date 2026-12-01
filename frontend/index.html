@@ -28,30 +28,19 @@
                     <th scope="col" class="col-acoes">Ações</th>
                 </tr>
             </thead>
-            <tbody>
-                <tr>
-                    <th scope="row">1</th>
-                    <td>Mark</td>
-                    <td>Otto</td>
-                    <td>12345</td>
-                    <td>12/12/2016</td>
-                    <td class="col-acoes">
-                        <button class="me-2" data-bs-toggle="dialog"
-                            data-bs-target="#modalEditarUsuario">Editar</button>
-                        <button class="">Excluir</button>
-                    </td>
-                </tr>
+            <tbody id="lista-usuarios">
+
             </tbody>
         </table>
     </main>
 
-    <!-- MODAL EDITAR USUÁRIO -->
-    <dialog class="dialog" id="modalEditarUsuario" aria-labelledby="modalEditarUsuarioLabel" data-bs-theme="dark">
+    <!-- MODAL CRIAR USUÁRIO -->
+    <dialog class="dialog" id="modalCriarUsuario" aria-labelledby="modalCriarUsuarioLabel" data-bs-theme="dark">
         <div class="dialog-header">
-            <h2 class="dialog-title" id="modalEditarUsuarioLabel">Editar Usuário</h2>
+            <h2 class="dialog-title" id="modalCriarUsuarioLabel">Criar Usuário</h2>
             <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
         </div>
-        <form action="">
+        <form action="" id="form-criar-usuario">
             <div class="dialog-body d-flex flex-column gap-4">
                 <div class="d-flex flex-column">
                     <label for="nome">Nome</label>
@@ -73,10 +62,10 @@
         </form>
     </dialog>
 
-    <!-- MODAL CRIAR USUÁRIO -->
-    <dialog class="dialog" id="modalCriarUsuario" aria-labelledby="modalCriarUsuarioLabel" data-bs-theme="dark">
+    <!-- MODAL EDITAR USUÁRIO -->
+    <dialog class="dialog" id="modalEditarUsuario" aria-labelledby="modalEditarUsuarioLabel" data-bs-theme="dark">
         <div class="dialog-header">
-            <h2 class="dialog-title" id="modalCriarUsuarioLabel">Criar Usuário</h2>
+            <h2 class="dialog-title" id="modalEditarUsuarioLabel">Editar Usuário</h2>
             <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
         </div>
         <form action="">
