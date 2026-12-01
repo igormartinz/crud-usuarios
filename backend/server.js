@@ -27,7 +27,7 @@ const server = http.createServer(async (req, res) => {
     if (req.url === '/usuarios' && req.method === 'GET') {
 
         try {
-            const resultado = await pool.query('SELECT * FROM usuarios');
+            const resultado = await pool.query('SELECT * FROM usuarios ORDER BY id');
 
             res.writeHead(200, {
                 'Content-Type': 'application/json'

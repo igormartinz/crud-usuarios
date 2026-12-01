@@ -23,13 +23,29 @@ async function buscaUsuarios() {
                 <td>${usuario.senha}</td>
                 <td>${formataData(usuario.create_time)}</td>
                 <td class="col-acoes">
-                    <button class="me-2" data-bs-toggle="dialog"
-                        data-bs-target="#modalEditarUsuario">Editar</button>
+                    <button class="me-2 btn-editar" data-bs-toggle="dialog"
+                        data-bs-target="#modalEditarUsuario" data-id="${usuario.id}">Editar</button>
                     <button class="">Excluir</button>
                 </td>
             `
 
             listaUsuarios.appendChild(linha);
+        });
+
+        // Eventos dos botões editar
+        document.querySelectorAll('.btn-editar').forEach(botao => {
+            botao.addEventListener('click', () => {
+                const id = botao.dataset.id;
+
+                const usuario = usuarios.find(usuario => String(usuario.id) === String(id));
+        
+                const form = document.getElementById('form-editar-usuario');
+
+                form.id.value = usuario.id;
+                form.nome.value = usuario.nome;
+                form.email.value = usuario.email;
+                form.senha.value = usuario.senha;
+            });
         })
 
     } catch (erro) {
@@ -68,5 +84,37 @@ async function criaUsuario(event) {
     }
 }
 
+async function editaUsuario(event) {
+    event.preventDefault();
+
+    const form = document.getElementById('form-editar-usuario');
+
+    const usuario = {
+        "nome": form.nome.value,
+        "email": form.email.value,
+        "senha": form.senha.value,
+        "id": form.id.value
+    };
+
+    try {
+        const resposta = await fetch('http://localhost:3000/usuarios', {
+            method: "PUT",
+            headers: {
+                "Content-type": "application/json"
+            },
+            body: JSON.stringify(usuario)
+        })
+
+        document.querySelector('#form-editar-usuario [data-bs-dismiss="dialog"]').click()
+
+        buscaUsuarios();
+
+    } catch (erro) {
+        console.error(erro)
+    }
+
+}
+
 document.getElementById('form-criar-usuario').addEventListener('submit', criaUsuario);
+document.getElementById('form-editar-usuario').addEventListener('submit', editaUsuario);
 document.addEventListener('DOMContentLoaded', buscaUsuarios);

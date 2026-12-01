@@ -40,7 +40,7 @@
             <h2 class="dialog-title" id="modalCriarUsuarioLabel">Criar Usuário</h2>
             <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
         </div>
-        <form action="" id="form-criar-usuario">
+        <form id="form-criar-usuario">
             <div class="dialog-body d-flex flex-column gap-4">
                 <div class="d-flex flex-column">
                     <label for="nome">Nome</label>
@@ -68,8 +68,9 @@
             <h2 class="dialog-title" id="modalEditarUsuarioLabel">Editar Usuário</h2>
             <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
         </div>
-        <form action="">
+        <form id="form-editar-usuario">
             <div class="dialog-body d-flex flex-column gap-4">
+                <input type="hidden" id="id" name="id">
                 <div class="d-flex flex-column">
                     <label for="nome">Nome</label>
                     <input type="text" name="nome" id="nome">
