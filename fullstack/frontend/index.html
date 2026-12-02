@@ -12,47 +12,49 @@
 
 <body>
     <main class="container">
-        <div class="d-flex justify-content-between align-items-center">
-            <h1 class="my-5"> Listagem de Usuários</h1>
-            <button data-bs-toggle="dialog" data-bs-target="#modalCriarUsuario">Criar Usuário</button>
+        <div class="d-flex flex-column justify-content-center align-items-center mb-4 gap-5 md:flex-row justify-content-between align-items-end">
+            <h1 class="m-0">Listagem de Usuários</h1>
+            <button data-bs-toggle="dialog" data-bs-target="#modalCriarUsuario" class="btn-solid theme-primary">Novo Usuário</button>
         </div>
 
-        <table class="table table-striped-columns" data-bs-theme="dark">
-            <thead>
-                <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Nome</th>
-                    <th scope="col">E-mail</th>
-                    <th scope="col">Senha</th>
-                    <th scope="col">Criado em</th>
-                    <th scope="col" class="col-acoes">Ações</th>
-                </tr>
-            </thead>
-            <tbody id="lista-usuarios">
+        <div  class="table-responsive table-card">
+            <table class="table table-striped-columns" >
+                <thead>
+                    <tr>
+                        <th scope="col" class="text-center">#</th>
+                        <th scope="col" class="text-center">Nome</th>
+                        <th scope="col" class="text-center">E-mail</th>
+                        <th scope="col" class="text-center">Senha</th>
+                        <th scope="col" class="text-center">Criado em</th>
+                        <th scope="col" class="text-center col-acoes">Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-usuarios">
 
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        </div>
     </main>
 
     <!-- MODAL CRIAR USUÁRIO -->
-    <dialog class="dialog" id="modalCriarUsuario" aria-labelledby="modalCriarUsuarioLabel" data-bs-theme="dark">
+    <dialog class="dialog dialog-slide-down" id="modalCriarUsuario" aria-labelledby="modalCriarUsuarioLabel">
         <div class="dialog-header">
-            <h2 class="dialog-title" id="modalCriarUsuarioLabel">Criar Usuário</h2>
+            <h2 class="dialog-title" id="modalCriarUsuarioLabel">Novo Usuário</h2>
             <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
         </div>
         <form id="form-criar-usuario">
             <div class="dialog-body d-flex flex-column gap-4">
                 <div class="d-flex flex-column">
                     <label for="nome">Nome</label>
-                    <input type="text" name="nome" id="nome">
+                    <input class="form-control" type="text" name="nome" id="nome" placeholder="Nome completo">
                 </div>
                 <div class="d-flex flex-column">
                     <label for="email">E-mail</label>
-                    <input type="email" name="email" id="email">
+                    <input class="form-control" type="email" name="email" id="email" placeholder="exemplo@gmail.com">
                 </div>
                 <div class="d-flex flex-column">
                     <label for="senha">Senha</label>
-                    <input type="password" name="senha" id="senha">
+                    <input class="form-control" type="password" name="senha" id="senha">
                 </div>
             </div>
             <div class="dialog-footer">
@@ -63,7 +65,7 @@
     </dialog>
 
     <!-- MODAL EDITAR USUÁRIO -->
-    <dialog class="dialog" id="modalEditarUsuario" aria-labelledby="modalEditarUsuarioLabel" data-bs-theme="dark">
+    <dialog class="dialog dialog-slide-down" id="modalEditarUsuario" aria-labelledby="modalEditarUsuarioLabel">
         <div class="dialog-header">
             <h2 class="dialog-title" id="modalEditarUsuarioLabel">Editar Usuário</h2>
             <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
@@ -73,15 +75,15 @@
                 <input type="hidden" id="id" name="id">
                 <div class="d-flex flex-column">
                     <label for="nome">Nome</label>
-                    <input type="text" name="nome" id="nome">
+                    <input class="form-control" type="text" name="nome" id="nome" placeholder="Nome completo">
                 </div>
                 <div class="d-flex flex-column">
                     <label for="email">E-mail</label>
-                    <input type="email" name="email" id="email">
+                    <input class="form-control" type="email" name="email" id="email" placeholder="exemplo@gmail.com">
                 </div>
                 <div class="d-flex flex-column">
                     <label for="senha">Senha</label>
-                    <input type="text" name="senha" id="senha">
+                    <input class="form-control" type="text" name="senha" id="senha">
                 </div>
             </div>
             <div class="dialog-footer">

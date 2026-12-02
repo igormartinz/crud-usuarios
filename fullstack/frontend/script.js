@@ -17,15 +17,15 @@ async function buscaUsuarios() {
             const linha = document.createElement('tr');
 
             linha.innerHTML = `
-                <th scope="row">${usuario.id}</th>
-                <td>${usuario.nome}</td>
+                <th scope="row" class="text-center">${usuario.id}</th>
+                <td class="nome-usuario">${usuario.nome}</td>
                 <td>${usuario.email}</td>
                 <td>${usuario.senha}</td>
                 <td>${formataData(usuario.create_time)}</td>
                 <td class="col-acoes">
-                    <button class="me-2 btn-editar" data-bs-toggle="dialog"
+                    <button class="me-2 btn-editar btn-solid theme-warning" data-bs-toggle="dialog"
                         data-bs-target="#modalEditarUsuario" data-id="${usuario.id}">Editar</button>
-                    <button class="btn-deletar" data-id="${usuario.id}">Excluir</button>
+                    <button class="btn-deletar btn-solid theme-danger" data-id="${usuario.id}">Excluir</button>
                 </td>
             `
 

@@ -1,20 +1,55 @@
+/* IMPORTA FONTE */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
 body{
-    background-color: rgb(59, 97, 201);
-    color: #FFF;
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background-color: #e1ebfc;
+    color: #424242;
+    font-family: "Nunito";
+}
+
+main{
+    margin-top: 5em;
 }
 
 h1{
-    font-size: 3em;
+    font-size: clamp(30px, 5vw, 36px);
     font-weight: bold;
-    margin-bottom: .5em;
 }
 
+/* TABELA */
 .col-acoes{
     width: 1%;
     white-space: nowrap;
+}
+
+.btn-solid{
+    font-weight: bold;
+}
+
+table{
+    font-size: 18px;
+}
+
+table td,
+table th{
+    vertical-align: middle;
+}
+
+thead th{
+    padding: 1em;
+}
+
+.nome-usuario{
+    white-space: nowrap;
+}
+
+/* MODAIS */
+.dialog-title{
+    font-size: 24px;
+    font-weight: bold;
+}
+
+label{
+    font-weight: bold;
+    font-size: 20px;
 }
