@@ -88,8 +88,11 @@ async function criaUsuario(event) {
 
         buscaUsuarios();
 
+        alert('Usuário criado com sucesso!');
+        
     } catch (erro) {
         console.error(erro);
+        alert('Erro ao criar usuário!');
     }
 }
 
@@ -118,8 +121,11 @@ async function editaUsuario(event) {
 
         buscaUsuarios();
 
+        alert('Usuário alterado com sucesso!');
+        
     } catch (erro) {
         console.error(erro)
+        alert('Erro ao alterar usuário!');
     }
 
 }
@@ -134,11 +140,12 @@ async function deletarUsuario(id) {
             body: JSON.stringify({ "id": id })
         });
 
-        alert('Usuário removido com sucesso!');
-
         buscaUsuarios();
+
+        alert('Usuário removido com sucesso!');
     } catch (erro) {
         console.error(erro)
+        alert('Erro ao remover usuário');
     }
 
 }
