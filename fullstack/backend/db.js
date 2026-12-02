@@ -1,11 +1,4 @@
-const path = require('path');
-const config = require('dotenv');
-const {Pool} = require('pg');
-
-// Localiza e carrega as variáveis do .env
-config.config({
-    path: path.resolve(__dirname, '../.env')
-});
+const { Pool } = require('pg');
 
 const pool = new Pool({
     host: process.env.DB_HOST,
