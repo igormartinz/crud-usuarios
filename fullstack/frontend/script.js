@@ -25,7 +25,7 @@ async function buscaUsuarios() {
                 <td class="col-acoes">
                     <button class="me-2 btn-editar" data-bs-toggle="dialog"
                         data-bs-target="#modalEditarUsuario" data-id="${usuario.id}">Editar</button>
-                    <button class="">Excluir</button>
+                    <button class="btn-deletar" data-id="${usuario.id}">Excluir</button>
                 </td>
             `
 
@@ -38,7 +38,7 @@ async function buscaUsuarios() {
                 const id = botao.dataset.id;
 
                 const usuario = usuarios.find(usuario => String(usuario.id) === String(id));
-        
+
                 const form = document.getElementById('form-editar-usuario');
 
                 form.id.value = usuario.id;
@@ -46,7 +46,16 @@ async function buscaUsuarios() {
                 form.email.value = usuario.email;
                 form.senha.value = usuario.senha;
             });
-        })
+        });
+
+
+        // Eventos dos botões deletar
+        document.querySelectorAll('.btn-deletar').forEach(botao => {
+            botao.addEventListener('click', () => {
+                const id = botao.dataset.id;
+                deletarUsuario(id);
+            })
+        });
 
     } catch (erro) {
         console.error(erro);
@@ -109,6 +118,25 @@ async function editaUsuario(event) {
 
         buscaUsuarios();
 
+    } catch (erro) {
+        console.error(erro)
+    }
+
+}
+
+async function deletarUsuario(id) {
+    try {
+        const resposta = await fetch('http://localhost:3000/usuarios', {
+            method: 'DELETE',
+            headers: {
+                'Content-type': 'application/json'
+            },
+            body: JSON.stringify({ "id": id })
+        });
+
+        alert('Usuário removido com sucesso!');
+
+        buscaUsuarios();
     } catch (erro) {
         console.error(erro)
     }
